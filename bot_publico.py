@@ -173,7 +173,14 @@ def actualizar_notas_usuario(usuario_obj, texto):
             notas.append(limpio)
             usuario_obj["notas"] = notas[-15:]
 
+from telegram_media_flow import (
+    ensure_media_db_ready,
+    handle_photo_message,
+    handle_image_gen_command,
+)
+
 def main():
+    ensure_media_db_ready()
     if not TELEGRAM_TOKEN or not GROQ_API_KEY:
         print("Falta TELEGRAM_BOT_TOKEN o GROQ_API_KEY en .env o entorno.")
         return
@@ -195,6 +202,10 @@ def main():
             for upd in payload.get("result", []):
                 offset = upd["update_id"] + 1
                 msg = upd.get("message") or upd.get("edited_message")
+                if not msg:
+                    continue
+                if handle_photo_message(TELEGRAM_TOKEN, msg, enviar_telegram):
+                    continue
                 if not msg or "text" not in msg:
                     continue
 
