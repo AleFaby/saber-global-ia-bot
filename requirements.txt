@@ -1,4 +1,3 @@
 ddgs
 requests
-mega.py
 tenacity>=9.0.0
