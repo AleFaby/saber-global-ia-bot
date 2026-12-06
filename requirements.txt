@@ -1,0 +1,4 @@
+ddgs
+requests
+python-dotenv
+tenacity>=9.0.0
