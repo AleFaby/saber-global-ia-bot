@@ -4,7 +4,10 @@ import uuid
 from typing import Optional
 
 try:
-    from mega import Mega
+    try:
+        from mega import Mega
+    except Exception:
+        Mega = None
 except ImportError:
     Mega = None
 
